@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13254a">
+<title>Muse 技能包產生器｜保險業務實作教室</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.17"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{color-scheme:light;--navy:#13254a;--blue:#1e3a8a;--ink:#192b44;--muted:#53647a;--line:#dce4ef;--orange:#a94d06}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:var(--ink);font-family:system-ui,"Microsoft JhengHei",sans-serif;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}svg{width:20px;height:20px;flex:none}h1,h2,h3,p{margin:0}h2{font-size:1.38rem;font-weight:800}h3{font-weight:800}.muted{color:var(--muted)}.wrap{width:min(1100px,calc(100% - 32px));margin-inline:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brandmark{background:var(--blue);color:white;border-radius:10px;padding:8px;display:grid;place-items:center}.top .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}.privacy{font-size:.8rem;display:flex;gap:6px;align-items:center;color:#425570}.privacy svg{width:16px}.hero{background:radial-gradient(ellipse at 85% 120%,#284b82 0%,transparent 60%),var(--navy);color:#fff}.hero .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:38px 52px}.hero h1{font-size:clamp(1.85rem,5vw,3rem);font-weight:850;letter-spacing:.01em;line-height:1.2}.hero p{color:#cbd9f0;margin-top:13px;max-width:36rem}.hero-art{width:226px;flex:none;position:relative;padding:14px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff29;transform:rotate(-5deg);display:grid;gap:7px}.hero-art span{display:flex;align-items:center;gap:9px;font:600 .83rem ui-monospace,monospace;background:#142b52;border:1px solid #ffffff25;border-radius:9px;padding:8px 10px;color:#dae7fc}.hero-art svg{color:#f7be72;width:16px}.steps{position:relative;margin-top:-22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #13254a0d;gap:4px}.steps button{min-height:59px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;background:white;color:#465970;font-size:.85rem;font-weight:750;line-height:1.2;padding:5px}.steps button:hover,.steps button[aria-current]{background:#eaf0fc;color:#18377f}.stepnum{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf2f8;flex:none}.steps button[aria-current] .stepnum{background:var(--blue);color:white}.panel{padding-block:24px 30px}.surface{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,24px);box-shadow:0 4px 12px #182b4a06}.heading{display:flex;gap:12px;align-items:flex-start}.headicon{display:grid;place-items:center;background:#ecf1fd;color:var(--blue);border-radius:11px;width:42px;height:42px;flex:none}.heading p{margin-top:3px}.entry{margin-top:14px;display:grid;gap:10px}.field{display:grid;gap:6px;font-weight:700}.field small{font-weight:400;color:var(--muted)}input[type=text],textarea{width:100%;border:1px solid #bac8d9;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);min-height:48px;font-size:1rem}textarea{resize:vertical}textarea::placeholder{color:#66758a}.btn{border:1px solid transparent;border-radius:10px;min-height:48px;padding:10px 15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:#fff;color:var(--blue)}.btn:hover:not(:disabled){filter:brightness(.95)}.amber{background:var(--orange);color:#fff}.blue{background:var(--blue);color:white}.outline{border-color:#bac8d9}.section-title{display:flex;align-items:baseline;gap:10px;margin-block:25px 11px;flex-wrap:wrap}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.card{display:grid;align-content:start;gap:7px;width:100%;padding:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--ink)}.card:hover,.card[aria-pressed=true]{background:#f0f5ff;border-color:#8099ca}.card small{color:var(--blue);font-weight:750}.card p{font-size:.88rem;color:var(--muted)}.card .headicon{width:36px;height:36px}.stack{display:grid;gap:16px}.fields{display:grid;gap:14px}.options{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:800}.choice{display:flex;gap:8px;align-items:center;border:1px solid #bdcadd;border-radius:10px;padding:9px 12px;min-height:45px;background:white;cursor:pointer}.choice:has(:checked){background:#eaf0fc;border-color:#849ccc;color:#193778}.choice input{width:17px;height:17px;accent-color:var(--blue);flex:none}.checks{display:grid;gap:8px;margin-top:7px}.checks label{border-radius:8px}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions .btn{flex:1 1 170px}.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.tabs button{font-size:.85rem;min-height:44px;border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;color:var(--ink);font-weight:700}.tabs button[aria-selected=true]{color:white;background:var(--blue);border-color:var(--blue)}pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:380px;background:#122443;color:#e3edff;border-radius:10px;padding:15px;margin:0;font: .87rem/1.65 ui-monospace,Consolas,monospace}.guide{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}.guide li{background:#f1f5fc;border-radius:11px;padding:11px;display:flex;gap:10px}.guide svg{color:var(--blue)}.guide p{font-size:.9rem;color:var(--muted)}.notice{padding:10px 12px;border-radius:9px;background:#fff3dc;color:#733505;font-size:.9rem;margin-top:10px}.status{font-size:.82rem;color:var(--muted)}.feedback{font-weight:700;color:#235b42;margin-top:8px}.error{color:#9b2821}.footer{position:sticky;bottom:0;background:#fffffff5;border-top:1px solid var(--line);padding:8px 0 calc(64px + env(safe-area-inset-bottom));z-index:2}.footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}.footer .btn{min-width:99px}.count{color:var(--muted);font-size:.84rem}.source{font-size:.82rem;color:var(--muted);margin-bottom:20px}.source a{color:var(--blue);text-decoration:underline}dialog{border:1px solid var(--line);border-radius:14px;width:min(460px,calc(100% - 32px));padding:20px;color:var(--ink)}dialog::backdrop{background:#14224288}
+@media(min-width:650px){.entry{grid-template-columns:1fr auto;align-items:end}.fields{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.guide{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:590px){.hero-art{display:none}.steps button{flex-direction:column;gap:5px}.top .privacy{font-size:.72rem}.wrap{width:calc(100% - 24px)}.top .brand{font-size:.93rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span class="brandmark"><i data-lucide="layers-3"></i></span>保險業務實作教室</div><span class="privacy"><i data-lucide="shield-check"></i><span id="saveStatus">草稿儲存在此瀏覽器</span></span></div></header>
+<section class="hero"><div class="wrap"><div><h1>Muse 技能包產生器</h1><p>把常做的保險業務整理成一份可重複使用的 SOP。用一句話或現成範本開始。</p></div><div class="hero-art" aria-hidden="true"><span><i data-lucide="file-text"></i>SKILL.md</span><span><i data-lucide="settings-2"></i>skill.yaml</span><span><i data-lucide="book-open"></i>README.md</span></div></div></section>
+<main class="wrap">
+<nav class="steps" aria-label="製作步驟">
+<button type="button" data-step="0"><span class="stepnum">1</span>選起點</button>
+<button type="button" data-step="1"><span class="stepnum">2</span>原則與界線</button>
+<button type="button" data-step="2"><span class="stepnum">3</span>格式與語氣</button>
+<button type="button" data-step="3"><span class="stepnum">4</span>檢查與匯出</button>
+</nav>
+<form id="builder" novalidate>
+<section class="panel" data-panel="0" aria-labelledby="start-title">
+<div class="surface"><div class="heading"><span class="headicon"><i data-lucide="sparkles"></i></span><div><h2 id="start-title">用一句話描述需求</h2><p class="muted">告訴我們你想讓 Muse 幫你做哪件事。練習請使用虛構資料。</p></div></div>
+<div class="entry"><label class="field">我的工作需求<textarea id="request" name="request" rows="2" maxlength="400" placeholder="例如：把客戶常問的理賠準備事項，整理成一則白話 LINE 訊息。"></textarea></label><button type="button" id="generate" class="btn amber"><i data-lucide="wand-sparkles"></i>生成範本骨架</button></div><p id="startMessage" class="feedback error" role="status" hidden></p></div>
+<div class="section-title"><h2>從保險情境選範本</h2><span class="muted text-sm">選好後可調整每個欄位</span></div><div id="cards" class="cards"></div>
+</section>
+<section class="panel stack" data-panel="1" aria-labelledby="rules-title" hidden>
+<div class="surface stack"><div class="heading"><span class="headicon"><i data-lucide="list-checks"></i></span><div><h2 id="rules-title" tabindex="-1">設定原則與界線</h2><p class="muted">告訴 Muse 何時使用技能、要怎麼做。</p></div></div>
+<div class="fields"><label class="field">技能名稱（中文）<input id="display" name="display" type="text" maxlength="80" required></label><label class="field">技能代號<input id="code" name="code" type="text" maxlength="64" pattern="[a-z][a-z0-9]*(_[a-z0-9]+)*" aria-describedby="codeHelp" required autocapitalize="off" spellcheck="false"><small id="codeHelp">小寫英文字母開頭，可含數字及底線，如 insurance_social_post</small></label><label class="field full">觸發時機<textarea id="trigger" name="trigger" rows="2" maxlength="800" required placeholder="例如：當我需要提醒保戶準備理賠文件時"></textarea><small>有多個觸發時機時，每行寫一項。</small></label></div>
+<fieldset><legend>核心原則</legend><div class="options" id="principles"></div></fieldset><label class="field">補充核心原則<textarea name="extra" rows="2" maxlength="1200" placeholder="例如：資料不足時，列成待確認問題。"></textarea></label>
+<label class="field">執行步驟<textarea id="workflow" name="workflow" rows="4" maxlength="2400" required></textarea><small>每行一個動作，匯出時會自動編號。</small></label>
+</div><div class="surface"><fieldset><legend>保險合規與安全界線</legend><div id="safety" class="checks"></div></fieldset></div>
+</section>
+<section class="panel stack" data-panel="2" aria-labelledby="style-title" hidden>
+<div class="surface stack"><div class="heading"><span class="headicon"><i data-lucide="message-square-text"></i></span><div><h2 id="style-title" tabindex="-1">成品格式與語氣</h2><p class="muted">選擇內容怎麼呈現、需要哪些交付物，以及說話的方式。</p></div></div>
+<fieldset><legend>內容呈現方式</legend><div id="formats" class="options"></div></fieldset>
+<fieldset><legend>交付格式（可複選）</legend><div id="deliveries" class="options"></div><p class="muted mt-2 text-sm" id="space-help" hidden>選擇「空間網頁」時，技能會請 Muse 在功能可用時建立可開啟的空間預覽。</p></fieldset>
+<fieldset><legend>語氣</legend><div id="tones" class="options"></div><p class="muted mt-2 text-sm">再按一次可以取消選擇。</p></fieldset>
+<label class="field">固定結尾／免責聲明 <small>選填</small><textarea name="ending" rows="3" maxlength="800" placeholder="有任何問題隨時回訊問我喔！"></textarea></label></div>
+<div class="surface stack" id="video-settings" hidden>
+<div class="heading"><span class="headicon"><i data-lucide="clapperboard"></i></span><div><h3>影音短劇設定</h3><p class="muted">預設沿用阿福教練的製作風格，可改成自己的設定。</p></div></div>
+<div class="fields">
+<fieldset class="full"><legend>偏好風格</legend><div id="video-presets" class="options" aria-label="影音風格選項"></div><p id="video-style-note" class="muted mt-2 text-sm"></p></fieldset>
+<label class="field">風格名稱<input name="videoStyle" type="text" maxlength="80" placeholder="臺灣連續劇"><small>可微調名稱或輸入自訂風格。Muse 仍會提供三種提案。</small></label>
+<label class="field">影片左下角署名<input name="videoCredit" type="text" maxlength="40"><small>可填自己的名稱。留空即省略署名。</small></label>
+<label class="field">目標觀眾<input name="videoAudience" type="text" maxlength="80" placeholder="一般民眾"></label>
+<label class="field">成片比例<select name="videoRatio" class="choice"><option value="9:16 直式">9:16 直式</option><option value="16:9 橫式">16:9 橫式</option><option value="1:1 正方形">1:1 正方形</option></select></label>
+</div><p class="muted">匯出後將文章或新聞交給 Muse。先看三個短劇提案，選定後再審六段分鏡。</p></div>
+</section>
+<section class="panel stack" data-panel="3" aria-labelledby="review-title" hidden>
+<div class="surface stack"><div class="heading"><span class="headicon"><i data-lucide="package-check"></i></span><div><h2 id="review-title" tabindex="-1">檢查並送進 Muse</h2><p class="muted">確認內容後，即可複製或下載技能包。</p></div></div>
+<div><div class="tabs" role="tablist" aria-label="預覽檔案"><button type="button" role="tab" id="tab-md" data-file="SKILL.md" aria-controls="preview">SKILL.md</button><button type="button" role="tab" id="tab-yaml" data-file="skill.yaml" aria-controls="preview">skill.yaml</button><button type="button" role="tab" id="tab-readme" data-file="README.md" aria-controls="preview">README.md</button></div><pre id="preview" role="tabpanel" tabindex="0"></pre></div>
+<div><div class="actions"><button class="btn amber" type="button" id="copy"><i data-lucide="copy"></i>一鍵複製 SKILL.md</button><button class="btn blue" type="button" id="zip"><i data-lucide="package"></i>下載 ZIP 技能包</button><button class="btn outline" type="button" id="export"><i data-lucide="download"></i>匯出 JSON 草稿</button><button class="btn outline" type="button" id="import"><i data-lucide="upload"></i>匯入 JSON 草稿</button></div><input id="importFile" type="file" accept=".json,application/json" hidden><p class="feedback" id="feedback" role="status" tabindex="-1" hidden></p></div>
+</div>
+<div class="surface"><h3>平板匯入 Muse 3 步驟</h3><ol class="guide"><li><i data-lucide="copy"></i><div><strong>1. 複製或下載</strong><p>手機和平板可先複製 SKILL.md。下載 ZIP 後，可用檔案 App 解壓縮。</p></div></li><li><i data-lucide="message-circle"></i><div><strong>2. 交給 Muse</strong><p>開啟 Muse 對話，貼上內容或使用介面支援的附件，請 Muse 依說明建立技能。</p></div></li><li><i data-lucide="circle-check"></i><div><strong>3. 用假資料試跑</strong><p>請 Muse 說明技能是否可重用，再用虛構案例確認輸出格式與合規提醒。</p></div></li></ol><p class="notice">技能保存與附件支援依 Muse 介面及帳號功能而定。若無法保存，可將 SKILL.md 貼在新對話中當作工作指示。</p></div>
+</section>
+</form>
+<p class="source">依保險業課堂的「交辦、驗收、存成技能」流程改編。範本供教學演練，對外內容需人工覆核。頁面使用 CDN，開啟時需連網。</p>
+</main>
+<footer class="footer"><div class="wrap"><button id="back" class="btn outline" type="button"><i data-lucide="arrow-left"></i>上一步</button><span id="progress" class="count" aria-live="polite"></span><button id="next" class="btn blue" type="button">下一步<i data-lucide="arrow-right"></i></button></div></footer>
+<dialog id="replace"><form method="dialog" class="stack"><h3 id="replace-title">要替換目前的草稿嗎？</h3><p class="muted">套用範本或匯入會更新現有欄位。</p><div class="actions"><button class="btn outline" value="cancel" autofocus>保留目前內容</button><button class="btn blue" value="apply">替換草稿</button></div></form></dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('builder');
+const storageKey = 'insurance-muse-builder-v1';
+const principles = ['語氣像朋友不推銷','避免專業術語','結論放最前面','適合手機閱讀短段落'];
+const safety = ['嚴禁誇大投資報酬率或保證理賠','提醒勿輸入客戶身分證字號、病歷等機敏個資','涉及正式條款解釋時，加註「以保單條款為準」'];
+const tones = {
+  '親切口語':'用日常用詞與短句。例：「這一段容易看不懂，我們一起確認。」',
+  '正式得體':'使用完整句和禮貌稱呼。例：「敬請參閱以下整理，如有疑問，歡迎與我聯繫。」',
+  '精簡條列':'先寫結論，再列行動。例：「先確認兩件事：資料是否齊全、來源是否可追溯。」',
+  '教學引導':'從已知觀念循序帶到下一步，每步給一個可操作的提示。',
+  '溫暖鼓勵':'先理解對方的處境，再給一個做得到的下一步。例：「不用一次整理完，我們先找出手上的保單。」',
+  '專業權威':'用精準、可核對的表達，說明依據與適用範圍，標記待確認事項。',
+  '活潑有梗':'用輕鬆比喻說明，涉及疾病、理賠或財務壓力時保持尊重。',
+  '說故事':'用人物、情境、轉折和下一步串起重點，明確標示虛構案例。'
+};
+const previousTones = {'溫暖親切':'親切口語','專業顧問':'專業權威','輕鬆幽默':'活潑有梗','精簡俐落':'精簡條列'};
+const deliveries = {
+  'Word 檔':'交付可編輯的 DOCX，依內容使用標題、段落與表格。',
+  'PDF':'提供方便閱讀與列印的 PDF，檢查繁體字與分頁。',
+  '試算表':'交付可編輯的 XLSX，清楚標示欄位與單位，有計算時保留公式。',
+  '簡報':'交付可編輯的 PPTX，每頁聚焦一個重點。',
+  'Google 文件':'有授權且功能可用時建立可編輯的 Google 文件，回報文件連結。',
+  'Google 試算表':'有授權且功能可用時建立 Google 試算表，回報表格連結。',
+  '空間網頁':'若 Muse 支援空間預覽，建立可開啟操作的預覽。功能不可用時提供可開啟的 HTML 或完整原始碼。',
+  '圖片':'交付可用的圖片檔，檢查文字可讀性並附用途說明。',
+  '圖表':'依可核對的資料繪製圖表，標示單位、來源及必要圖例。',
+  '心智圖':'以主題、分支與關聯呈現重點，保留可讀的文字大綱。',
+  '表格':'以清楚欄位呈現比較或整理結果，缺漏內容標記待確認。',
+  '檢核清單':'每項使用可勾選的核對句，必要時加上人工覆核點。',
+  'Podcast 語音':'提供口語講稿，有音訊製作能力時交付音檔，核對專有名詞發音。',
+  '訊息草稿':'提供可複製的訊息文字，方便人工確認後再傳送。',
+  'Email 草稿':'提供主旨與內文，保留人工確認與寄送。',
+  '純文字':'交付可直接複製的純文字，保留必要的換行與段落。'
+};
+const formats = {
+  'LINE 訊息':'先用一句話說明來意，分成短段並留空行，適度使用 Emoji，最後給一個下一步。',
+  '社群貼文':'依序給標題、短段落內文、行動引導、來源及相關 Hashtag。',
+  '條列式會議／面談大綱':'依序列目標、開場、提問、討論重點、待確認事項與下一步。',
+  '客戶懶人包':'用小標區分重點摘要、白話解釋、準備清單及下一步。',
+  '影音分鏡腳本':'依序交付短劇提案、選定方案的分鏡，以及核准後可執行的影音製作規格。'
+};
+const videoCode = 'insurance_article_short_drama';
+const videoDefaults = {videoStyle:'臺灣連續劇',videoCredit:'阿福教練',videoAudience:'一般民眾',videoRatio:'9:16 直式'};
+const videoPresets = {
+  '臺灣連續劇':'家中餐桌或客廳，暖光與反應特寫。從家人對保障的不同理解帶出問題。',
+  '卡通 Q 版':'大頭小身的原創角色、固定配色與簡單動作。用一個醒目的道具解釋抽象保障。',
+  '古裝穿越劇':'以現代人走進古代帳房為例，用衣著與場景區分時代。古代橋段作為比喻，回到現代再核對條款。',
+  '未來科技風':'以未來服務站、簡潔介面和固定角色造型演出。用視覺標記提示待核對欄位，金額和字幕留待後製。',
+  '生活反差喜劇':'用熟悉的家庭或辦公場景，以誤會、反應特寫和短句製造反差，再用一個可執行動作收尾。',
+  '懸疑推理劇':'用文件、道具和人物特寫逐一揭曉線索。以找出保障疑問為懸念，結尾回到可查證的資料。'
+};
+const templates = [
+  {category:'行銷開發', icon:'megaphone', display:'社群科普貼文助理', code:'insurance_social_post',
+    summary:'把新聞或醫療趨勢改寫成溫暖的 FB／LINE 圖文。',
+    trigger:'當我提供新聞、醫療趨勢或保障觀念，希望改寫成 FB 貼文或 LINE 圖文時。',
+    extra:'將報導事實和保障觀念分開說明。避免恐懼式文案，保留來源與日期。',
+    workflow:'確認平台、讀者及原始來源。\n提取可回溯的重點，對未核實內容標示待查證。\n寫標題、短段文字與配圖構想。\n檢查有無誇大、承諾或硬銷，列出人工覆核項目。',
+    tone:'溫暖親切',format:'社群貼文',ending:'想了解這個觀念怎麼用在生活中，歡迎留言聊聊。', keys:['貼文','新聞','社群','行銷','醫療趨勢','圖文','fb','hashtag']},
+  {category:'增員招募', icon:'users-round', display:'增員面談腳本與 MBTI 破冰', code:'insurance_recruiting_interview',
+    summary:'從職涯關注點出發，整理破冰問題與邀約草稿。',
+    trigger:'當我準備增員邀約、職涯交流或面談破冰時。',
+    extra:'MBTI 僅作為對方自願分享的聊天素材。以本人表達的需求為準，避免用人格類型篩選或貼標籤。',
+    workflow:'確認面談目的及對方主動分享的職涯關注。\n設計三個開放式破冰問題與追問。\n擬一則可婉拒的邀約，列出面談後可確認的下一步。\n檢查語氣與所得、職涯承諾。',
+    tone:'溫暖親切',format:'條列式會議／面談大綱',ending:'如果你有興趣，我們可以找個方便的時間聊聊。', keys:['增員','招募','mbti','破冰','職涯','邀約']},
+  {category:'客戶服務', icon:'heart-handshake', display:'保戶關懷與理賠懶人包', code:'insurance_claims_care',
+    summary:'把條款與理賠準備文件整理成白話 LINE 訊息。',
+    trigger:'當我需要關懷保戶、說明理賠準備事項或提醒補件時。',
+    extra:'區分已確認文件和待向保險公司核對的項目。遇到個案給付問題，保留公司審核空間。',
+    workflow:'確認情境與有來源的條款、公司文件或補件通知。\n摘出準備事項與待確認資訊，缺資料時先列問題。\n整理成可在 LINE 閱讀的關懷訊息與下一步。\n檢查用語與保單條款提醒，交由業務員覆核。',
+    tone:'溫暖親切',format:'LINE 訊息',ending:'如果準備資料時遇到問題，隨時回訊問我喔！', keys:['理賠','補件','保戶','關懷','送件','收據','理賠文件']},
+  {category:'行政庶務', icon:'clipboard-list', display:'保單健診摘要整理', code:'insurance_policy_summary',
+    summary:'整理已知保障、資料缺口與下次面談重點。',
+    trigger:'當我有多張保單摘要，需要整理既有保障和健診待確認事項時。',
+    extra:'逐筆保留保單來源。區分保額、給付限制及缺漏資料，未提供的內容標示待確認。',
+    workflow:'依保單來源、保障類型及期間整理摘要。\n逐筆核對給付、保額及條款條件，標記缺漏。\n依已知需求列出可能的保障缺口與下次面談提問。\n檢查數字可回溯，保留人工確認欄位。',
+    tone:'專業顧問',format:'客戶懶人包',ending:'如需確認保障細節，我們可以一起對照保單及最新條款。', keys:['健診','健檢','缺口','保障摘要','保障整理','保單摘要','庶務','行政']},
+  {category:'教育訓練', icon:'graduation-cap', display:'新人話術對練陪練員', code:'insurance_sales_practice',
+    summary:'模擬常見拒絕，每輪給一項具體回饋。',
+    trigger:'當我想練習客戶拒絕處理或訓練新人面談時。',
+    extra:'保留客戶自行決定的空間。回饋聚焦同理、提問品質和清楚度。',
+    workflow:'請學員選情境，例如「我再考慮看看」或「已經買很多了」。\n扮演客戶，每輪只提出一個回應或疑問，等待學員回答。\n指出一個做得好的地方、一個可改善點，再給一句可試說的回應。\n結束時用清單整理下次練習重點。',
+    tone:'專業顧問',format:'條列式會議／面談大綱',ending:'這輪先練到這裡，下次可以試著多問一個開放式問題。', keys:['新人','對練','陪練','訓練','話術','拒絕','考慮看看','已經買很多']},
+  {category:'影音製作',icon:'clapperboard',display:'文章改編影音短劇',code:videoCode,
+    summary:'把一篇文章或新聞改編成三種保險科普短劇提案，再完成可供審稿與製作的六段分鏡。',
+    trigger:'當我貼上一篇文章、新聞內容或可讀取的新聞網址，想改編成保險科普短劇時。',
+    extra:'先用文章事實找出大眾最想解決的一個問題，再評估是否適合用保單健診切入。只提出有根據且可執行的下一步，劇情與人物可虛構並標示。引用新聞時保留標題、日期及來源，缺資料標待確認。避免重現真實當事人的姓名、肖像或身分。',
+    workflow:'讀取文章全文、摘錄或可用的新聞網址。只拿到標題或讀不到連結時，請使用者貼內文或重點。區分報導事實與改編橋段。\n提取五個關鍵字，為每個關鍵字配上一個白話解釋及可執行的解決方向。用保單健診找出一個能讓一般民眾理解的主題，例如先確認現有保障、核對條款或列出待補資料。若文章沒有足夠依據，只列待查問題。\n提出三種情節或視角明確有別的短劇提案。至少一案採用偏好風格，其餘可用生活喜劇、面談情境劇或其他適合文章的風格。每案提供片名、風格、主角、開場鉤子、衝突、解決方案及一句觀眾帶走的重點。停下來等使用者選案。\n選案後先交詳細六段分鏡。每段約 200 字，以分鏡與聲畫說明為主，字幕及口白仍用短句。逐段列預估秒數、場景、鏡頭、人物動作、旁白、角色對話、音效、字幕及轉場，並標明本段要解釋的觀念。按可朗讀長度估算時長。\n交出腳本後等使用者明確核准，才進入配音、畫面生成和剪輯。核准後確認可用工具，依製作與交付規格完成並檢查成片；若環境缺少工具，交付可接續製作的腳本與素材規格，說明目前的完成狀態。',
+    tone:'溫暖親切',format:'影音分鏡腳本',ending:'有疑問可以先整理手上的保單，和你的服務人員一起確認。',keys:['影音','短劇','影片','分鏡','配音','字幕','連續劇']}
+];
+const general = {
+  category:'自訂保險情境', display:'保險業務工作助理', code:'insurance_work_assistant', summary:'整理使用者交辦的保險業務任務。',
+  trigger:'當我需要整理保險業務工作時。', extra:'資訊不足時，列出待確認事項。',
+  workflow:'確認使用目的、讀者及提供的資料。\n依交辦內容整理重點，保留資料出處與待確認項目。\n按指定格式輸出草稿，交由業務員覆核。',
+  tone:'溫暖親切',format:'LINE 訊息',ending:''
+};
+const defaults = {
+  ...videoDefaults,
+  request:'', display:'', code:'', trigger:'', extra:'', workflow:'', ending:'',
+  category:general.category, summary:'', selected:'', principle:[true,true,true,true],
+  safety:[true,true,true], tone:previousTones[general.tone], format:general.format, delivery:[], step:0
+};
+let state = structuredClone(defaults);
+let currentFile = 'SKILL.md';
+let pendingReplacement;
+const tabs = [...document.querySelectorAll('[data-file]')];
+const fields = ['request','display','code','trigger','extra','workflow','ending',...Object.keys(videoDefaults)];
+const limits = {request:400,display:80,code:64,trigger:800,extra:1200,workflow:2400,ending:800,category:80,summary:800,selected:64,videoStyle:80,videoCredit:40,videoAudience:80,videoRatio:12};
+
+function arrangeChoices(id, name, labels, type) {
+  byId(id).replaceChildren(...labels.map((label, index) => {
+    const option = document.createElement('label');
+    option.className = 'choice';
+    const input = document.createElement('input');
+    input.name = name;
+    input.type = type;
+    input.value = type === 'radio' ? label : String(index);
+    option.append(input, document.createTextNode(label));
+    return option;
+  }));
+}
+
+function readDraft(data) {
+  if (!data || data.version !== 1 || !data.draft || Array.isArray(data.draft)) throw new Error('請選擇本網站匯出的 JSON 草稿。');
+  const draft = data.draft;
+  const next = structuredClone(defaults);
+  for (const [key,limit] of Object.entries(limits)) {
+    if (Object.hasOwn(videoDefaults,key) && !Object.hasOwn(draft,key)) continue;
+    if (typeof draft[key] !== 'string' || draft[key].length > limit) throw new Error('草稿文字欄位不完整或超出長度限制。');
+    next[key] = draft[key];
+  }
+  for (const key of ['principle','safety']) {
+    if (!Array.isArray(draft[key]) || draft[key].length !== defaults[key].length || !draft[key].every(value => typeof value === 'boolean')) {
+      throw new Error('草稿的勾選設定不完整。');
+    }
+    next[key] = [...draft[key]];
+  }
+  const tone = Object.hasOwn(previousTones,draft.tone) ? previousTones[draft.tone] : draft.tone;
+  if ((tone !== '' && !Object.hasOwn(tones,tone)) || !Object.hasOwn(formats,draft.format) ||
+      !Number.isInteger(draft.step) || draft.step < 0 || draft.step > 3) throw new Error('草稿的語氣、格式或步驟設定無法讀取。');
+  if (!['9:16 直式','16:9 橫式','1:1 正方形'].includes(next.videoRatio)) throw new Error('無法讀取草稿的成片比例。');
+  if (Object.hasOwn(draft,'delivery')) {
+    if (!Array.isArray(draft.delivery) || draft.delivery.length > Object.keys(deliveries).length ||
+      !draft.delivery.every(item => typeof item === 'string' && Object.hasOwn(deliveries,item))) throw new Error('無法讀取草稿的交付格式。');
+    next.delivery = [...new Set(draft.delivery)];
+  }
+  next.tone = tone;
+  next.format = draft.format;
+  next.step = draft.step;
+  return next;
+}
+
+function draftDocument() {
+  return {version:1,draft:state};
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(draftDocument()));
+    byId('saveStatus').textContent = '草稿已存於此瀏覽器';
+  } catch {
+    byId('saveStatus').textContent = '請匯出 JSON 保存草稿';
+  }
+}
+
+function fillForm() {
+  for (const key of fields) form.elements[key].value = state[key];
+  for (const key of ['principle','safety','format']) {
+    for (const input of form.querySelectorAll('[name="' + key + '"]')) {
+      input.checked = input.type === 'radio' ? input.value === state[key] : state[key][Number(input.value)];
+    }
+  }
+  for (const input of byId('deliveries').querySelectorAll('input')) input.checked = state.delivery.includes(input.value);
+  syncDeliveryHelp();
+  syncTone();
+  byId('video-settings').hidden = state.selected !== videoCode;
+  syncVideoPreset();
+  form.querySelector('[name="format"][value="影音分鏡腳本"]').closest('label').hidden = state.selected !== videoCode && state.format !== '影音分鏡腳本';
+  for (const card of byId('cards').children) card.setAttribute('aria-pressed', String(card.dataset.template === state.selected));
+}
+
+function syncDeliveryHelp() {
+  byId('space-help').hidden = !state.delivery.includes('空間網頁');
+}
+
+function syncTone() {
+  for (const button of byId('tones').children) {
+    const selected = button.textContent === state.tone;
+    button.setAttribute('aria-pressed',String(selected));
+    button.classList.toggle('blue',selected);
+  }
+}
+
+function syncVideoPreset() {
+  const style = state.videoStyle.trim() || videoDefaults.videoStyle;
+  for (const button of byId('video-presets').children) {
+    button.setAttribute('aria-pressed',String(button.textContent === style));
+    button.classList.toggle('blue',button.textContent === style);
+  }
+  byId('video-style-note').textContent = Object.hasOwn(videoPresets,style) ? videoPresets[style] : '以你輸入的風格規劃畫面和敘事。';
+}
+
+function showStep(step, focus = true) {
+  state.step = step;
+  document.querySelectorAll('[data-panel]').forEach(panel => panel.hidden = Number(panel.dataset.panel) !== step);
+  document.querySelectorAll('[data-step]').forEach(button => {
+    if (Number(button.dataset.step) === step) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  byId('back').disabled = step === 0;
+  byId('next').hidden = step === 3;
+  byId('progress').textContent = '第 ' + (step + 1) + ' 步，共 4 步';
+  if (step === 3) updatePreview();
+  if (focus) {
+    const panel = document.querySelector('[data-panel="' + step + '"]');
+    const heading = document.getElementById(panel.getAttribute('aria-labelledby'));
+    heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+    document.querySelector('.steps').scrollIntoView({block:'start'});
+  }
+}
+
+function hasDraft() {
+  return fields.some(key => key !== 'request' && state[key] !== defaults[key]) ||
+    state.tone !== defaults.tone || state.format !== defaults.format || state.delivery.length > 0 ||
+    ['principle','safety'].some(key => state[key].some(value => !value));
+}
+
+function replaceDraft(apply) {
+  if (!hasDraft()) { apply(); return; }
+  pendingReplacement = apply;
+  byId('replace').showModal();
+}
+
+function applyTemplate(template, request = '') {
+  Object.assign(state,videoDefaults);
+  for (const key of ['display','code','trigger','extra','workflow','ending','category','summary','tone','format']) state[key] = template[key];
+  state.tone = previousTones[template.tone];
+  state.delivery = [];
+  if (request) {
+    state.trigger += '\n當我提出這項工作需求：' + request;
+    state.summary = '協助處理以下保險工作需求：' + request;
+    state.workflow = '核對這次工作需求與提供的資料：' + request + '\n' + state.workflow;
+  }
+  state.selected = template.code;
+  state.principle = [...defaults.principle];
+  state.safety = [...defaults.safety];
+  fillForm();
+  showStep(1);
+  save();
+}
+
+function updatePreview() {
+  const active = tabs.find(tab => tab.dataset.file === currentFile);
+  for (const tab of tabs) {
+    tab.setAttribute('aria-selected',String(tab === active));
+    tab.tabIndex = tab === active ? 0 : -1;
+  }
+  byId('preview').setAttribute('aria-labelledby', active.id);
+  byId('preview').textContent = buildFiles()[currentFile];
+  byId('preview').scrollTop = 0;
+}
+
+const lines = text => text.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+const bullets = items => items.map(item => '- ' + item).join('\n');
+
+function buildFiles() {
+  const title = state.display.trim() || '待填技能名稱';
+  const code = state.code.trim() || 'insurance_skill';
+  const triggers = lines(state.trigger);
+  const selectedRules = principles.filter((_, index) => state.principle[index]).concat(lines(state.extra));
+  const checks = safety.filter((_, index) => state.safety[index]);
+  const steps = lines(state.workflow).map((line,index) => (index + 1) + '. ' + line.replace(/^\d+[.、)）]\s*/, ''));
+  const description = state.summary.trim() || triggers.join('；') || '整理保險業務工作。';
+  const video = state.selected === videoCode;
+  const videoStyle = state.videoStyle.trim() || videoDefaults.videoStyle;
+  const skill = [
+    '# ' + title, '## 概述\n\n' + description,
+    '## 觸發條件\n\n' + (bullets(triggers) || '待填寫觸發時機。'),
+    '## 核心原則\n\n' + (bullets(selectedRules) || '依當次任務及來源要求處理。'),
+    '## 執行步驟\n\n' + (steps.join('\n') || '待填寫執行步驟。'),
+    '## 保險合規界線\n\n' + bullets([...checks,'資料缺漏時列為待確認。對外使用前由業務員核對來源並依公司流程覆核。']),
+    '## 輸出格式與語氣範例\n\n' + bullets([
+      '格式：' + state.format + '。' + formats[state.format],
+      ...(state.tone ? ['語氣：' + state.tone + '。' + tones[state.tone]] : []),
+      ...(state.ending.trim() ? ['固定結尾：' + state.ending.trim().replaceAll('\n','\n  ')] : [])
+    ]),
+    ...(state.delivery.length ? ['## 交付格式\n\n' + bullets([
+      ...Object.keys(deliveries).filter(item => state.delivery.includes(item)).map(item => item + '：' + deliveries[item]),
+      '依序交付所選成品。需使用外部帳號或連接器時，先確認權限及工具能力。無法產出某格式時，說明目前能交付的內容及可接續的方式。'
+    ])] : []),
+    ...(video ? ['## 影音製作與交付規格\n\n' + bullets([
+      '偏好風格：' + videoStyle + '。目標觀眾：' + (state.videoAudience.trim() || videoDefaults.videoAudience) + '。成片比例：' + state.videoRatio + '。',
+      ...(Object.hasOwn(videoPresets,videoStyle) ? ['場景與鏡頭方向：' + videoPresets[videoStyle]] : []),
+      '發展其餘提案時，可依文章內容從這些風格選擇：' + Object.keys(videoPresets).filter(style => style !== videoStyle).join('、') + '。',
+      '開頭加入 3 秒片名卡。先建立角色設定卡，固定主角的髮型、服裝、外貌特徵及配音，跨段維持一致。',
+      '使用 Muse Video 2 時，核准後先用角色參考圖製作一個短鏡頭驗收，再沿用參考素材分段生成並組接。單個剪輯規劃在 30 秒以內，超過就拆鏡。片名卡、署名和字幕可在剪輯時加疊。',
+      '旁白與對話使用自然、清楚的臺灣華語。句子短、好念，專有名詞首次出現時補白話說明。配音完成後核對人名、保險名詞、字音與停頓。',
+      '字幕用繁體中文白字黑邊。短句貼近畫面底部，保留平台安全區，依實際發音同步。' +
+        (state.videoCredit.trim() ? '左下角顯示「' + state.videoCredit.trim() + '」，與字幕保持間距。' : '省略左下角署名。'),
+      '核准後若工具與素材齊備，交付一支已合成畫面、旁白、對話、音效及字幕的完整版影片。交付前檢查聲畫同步、音效不蓋過台詞、角色一致、字幕可讀與素材使用權。'
+    ])] : []),
+    '## 可用資源\n\n- 優先使用使用者提供且獲准使用的資料、保險公司現行條款及官方資料。\n- 若環境提供 muse.connector_search，可用它尋找其他連接器；取得使用者同意後才使用外部服務。'
+  ].join('\n\n') + '\n';
+  const yaml = Object.entries({name:code,display_name:title,category:state.category,version:'1.0.0',description})
+    .map(([key,value]) => key + ': ' + JSON.stringify(value)).join('\n') +
+    (triggers.length ? '\ntriggers:\n' + triggers.map(trigger => '  - ' + JSON.stringify(trigger)).join('\n') : '\ntriggers: []') + '\n';
+  const readme = [
+    '# ' + title + '｜平板操作教學',
+    '## 技能包內容\n\n- SKILL.md：何時用、執行步驟和輸出規格。\n- skill.yaml：技能代號、分類、版本和觸發條件。\n- README.md：平板操作與驗收。',
+    '## 把技能交給 Muse\n\n1. 在網站複製 SKILL.md。若下載 ZIP，請在檔案 App 解壓縮。\n2. 開啟 Muse 對話，貼上 SKILL.md，或依介面支援附上解壓的檔案。可一起交辦：「請依這份說明建立技能，並告訴我能否在新對話重用。」\n3. 以假資料測試。先請 Muse 列出待確認項目，再檢查輸出形式與合規界線。',
+    '## 試跑用交辦\n\n' + (video
+      ? '請使用「' + title + '」。我會貼上一篇文章或一則新聞，請先提取五個關鍵字與解決方向，再給三個短劇選項。我選定後，請先給六段詳細分鏡，等我確認才開始製作。'
+      : '請使用「' + title + '」處理一個虛構案例，依技能指示輸出' + state.format + '，並列出待確認事項。'),
+    '技能保存、附件與連接器功能依 Muse 實際介面及帳號權限而定。若無法保存技能，可在需要時貼上 SKILL.md 作為工作指示。\n\n草稿可在原網站匯出 JSON，日後再匯入修改。課堂演練請全程使用假資料。'
+  ].join('\n\n') + '\n';
+  return {'SKILL.md':skill,'skill.yaml':yaml,'README.md':readme};
+}
+
+function report(message, error = false) {
+  const feedback = byId('feedback');
+  feedback.hidden = !message;
+  feedback.textContent = message;
+  feedback.classList.toggle('error',error);
+}
+
+function ready() {
+  if (!state.display.trim() || !/^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/.test(state.code.trim()) ||
+    !state.trigger.trim() || !state.workflow.trim()) {
+    report('請先在第 2 步填寫技能名稱、有效的英文代號、觸發時機與執行步驟。',true);
+    byId('feedback').focus();
+    return false;
+  }
+  return true;
+}
+
+function download(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),60000);
+}
+
+async function copySkill() {
+  if (!ready()) return;
+  const content = buildFiles()['SKILL.md'];
+  try {
+    await navigator.clipboard.writeText(content);
+    report('已複製！可貼到 Muse 對話。');
+  } catch {
+    currentFile = 'SKILL.md';
+    updatePreview();
+    const preview = byId('preview');
+    preview.focus();
+    const range = document.createRange();
+    range.selectNodeContents(preview);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (document.execCommand('copy')) {
+      selection.removeAllRanges();
+      report('已複製！可貼到 Muse 對話。');
+    } else report('已選取 SKILL.md，請使用裝置的「複製」功能。',true);
+  }
+}
+
+async function downloadZip() {
+  if (!ready()) return;
+  const button = byId('zip');
+  button.disabled = true;
+  try {
+    if (!window.JSZip) throw new Error('打包元件未載入，請確認網路後重新整理。也可先複製 SKILL.md。');
+    const archive = new window.JSZip();
+    const code = state.code.trim();
+    for (const [filename,content] of Object.entries(buildFiles())) archive.file(filename,content);
+    download(await archive.generateAsync({type:'blob',compression:'DEFLATE'}),code + '.zip');
+    report('ZIP 技能包已送出下載。');
+  } catch (error) {
+    report(error.message || '無法打包技能。',true);
+  } finally { button.disabled = false; }
+}
+
+arrangeChoices('principles','principle',principles,'checkbox');
+arrangeChoices('safety','safety',safety,'checkbox');
+arrangeChoices('formats','format',Object.keys(formats),'radio');
+arrangeChoices('deliveries','delivery',Object.keys(deliveries),'checkbox');
+for (const [index,input] of [...byId('deliveries').querySelectorAll('input')].entries()) input.value = Object.keys(deliveries)[index];
+for (const tone of Object.keys(tones)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn outline';
+  button.textContent = tone;
+  button.addEventListener('click',() => {
+    state.tone = state.tone === tone ? '' : tone;
+    syncTone();
+    save();
+  });
+  byId('tones').append(button);
+}
+for (const style of Object.keys(videoPresets)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn outline';
+  button.textContent = style;
+  button.addEventListener('click',() => {
+    form.elements.videoStyle.value = style;
+    form.elements.videoStyle.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  byId('video-presets').append(button);
+}
+for (const template of templates) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'card';
+  button.dataset.template = template.code;
+  button.innerHTML = '<span class="headicon"><i data-lucide="' + template.icon + '"></i></span><small>' + template.category +
+    '</small><strong>' + template.display + '</strong><p>' + template.summary + '</p>';
+  button.addEventListener('click',() => replaceDraft(() => applyTemplate(template)));
+  byId('cards').append(button);
+}
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (stored) state = readDraft(JSON.parse(stored));
+} catch {
+  byId('saveStatus').textContent = '草稿可用 JSON 備份';
+}
+fillForm();
+showStep(state.step,false);
+document.addEventListener('DOMContentLoaded',() => window.lucide?.createIcons());
+form.addEventListener('submit',event => event.preventDefault());
+form.addEventListener('input',event => {
+  const {name,type,value,checked} = event.target;
+  if (fields.includes(name)) state[name] = value;
+  else if (name === 'delivery') {
+    state.delivery = [...byId('deliveries').querySelectorAll('input:checked')].map(input => input.value);
+    syncDeliveryHelp();
+  }
+  else if (type === 'checkbox') state[name][Number(value)] = checked;
+  else if (type === 'radio' && checked) state[name] = value;
+  else return;
+  if (name === 'request') byId('startMessage').hidden = true;
+  if (name === 'videoStyle') syncVideoPreset();
+  report('');
+  save();
+});
+document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click',() => {
+  showStep(Number(button.dataset.step)); save();
+}));
+byId('next').addEventListener('click',() => { showStep(state.step + 1); save(); });
+byId('back').addEventListener('click',() => { showStep(state.step - 1); save(); });
+byId('replace').setAttribute('aria-labelledby','replace-title');
+byId('replace').addEventListener('close',() => {
+  if (byId('replace').returnValue === 'apply') pendingReplacement?.();
+  pendingReplacement = undefined;
+});
+byId('replace').addEventListener('cancel',() => { byId('replace').returnValue = 'cancel'; });
+byId('generate').addEventListener('click',() => {
+  const request = lines(state.request).join(' ');
+  if (!request) {
+    const message = byId('startMessage');
+    message.textContent = '請先寫一句工作需求，也可以直接選下方範本。';
+    message.hidden = false;
+    byId('request').focus();
+    return;
+  }
+  const normalized = request.toLowerCase();
+  const matches = templates.map(template => ({template, score:template.keys.filter(key => normalized.includes(key)).length}));
+  matches.sort((left,right) => right.score - left.score);
+  replaceDraft(() => applyTemplate(matches[0].score ? matches[0].template : general,request));
+});
+for (const tab of tabs) {
+  tab.addEventListener('click',() => { currentFile = tab.dataset.file; updatePreview(); });
+  tab.addEventListener('keydown',event => {
+    const offset = {ArrowLeft:-1,ArrowRight:1}[event.key];
+    if (!offset && !['Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+      (tabs.indexOf(tab) + offset + tabs.length) % tabs.length;
+    tabs[index].click();
+    tabs[index].focus();
+  });
+}
+byId('copy').addEventListener('click',copySkill);
+byId('zip').addEventListener('click',downloadZip);
+byId('export').addEventListener('click',() => {
+  const filename = /^[a-z][a-z0-9_]*$/.test(state.code.trim()) ? state.code.trim() : 'muse';
+  download(new Blob([JSON.stringify(draftDocument(),null,2)],{type:'application/json'}),filename + '-draft.json');
+  report('JSON 草稿已送出下載。');
+});
+byId('import').addEventListener('click',() => byId('importFile').click());
+byId('importFile').addEventListener('change',async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 65536) throw new Error('JSON 草稿超過 64 KB，請選擇本網站匯出的檔案。');
+    const imported = readDraft(JSON.parse(await file.text()));
+    replaceDraft(() => {
+      state = imported;
+      fillForm();
+      showStep(3,false);
+      save();
+      report('草稿已匯入，可以切回前面的步驟修改。');
+    });
+  } catch (error) {
+    report(error instanceof SyntaxError ? '檔案不是有效的 JSON 草稿。' : error.message,true);
+  }
+});
+</script>
+</body>
+</html>
